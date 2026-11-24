@@ -352,3 +352,144 @@ print(reduce(lambda a,c:a+c , a))
 
 a=0 , c=1 0+1 1 a=1 
 a=1 , c=2 1+2 3 a=3 
+
+
+recursion 
+    - Function call itself 
+
+5! = 5*4*3*2*1 
+
+def fact(n):
+    if n==1 :
+        return n 
+    return n * fact(n-1)
+
+print(fact(5))
+
+5 * fact(5-1) 
+4 * fact(4-1)
+3 * fact(3-1)
+2 * fact(2-1)
+1
+
+5*4*3*2*1 
+
+
+Generator:
+----------
+- special function 
+- returns one value at the time 
+yield is used to return value .   
+
+- pause and play 
+
+def number():
+    return 10
+    return 20
+    return 30
+
+print(number())
+
+
+def number():
+    return 10  # terminate the function
+    print("welcome")
+    print("python Program")
+
+print(number())
+
+def number():
+    yield 10
+    yield 20
+    yield 30
+
+res=number()
+print(next(res))
+print(next(res))
+print(next(res))
+
+
+def number():
+    for i in range(1,11):
+        yield i 
+
+for num in number():
+    print(num) 
+
+
+Decorators 
+    - used to modify or extend the behavior of another function 
+without changing its original code
+
+denoted by @ 
+
+
+def my_decorator(func):
+    def wrapper():
+        print("Before Function")
+        func()
+        print("After Function")
+    return wrapper 
+
+@my_decorator
+def greet():
+    print("Hi , I am Original Function")
+
+greet()
+
+
+
+1. Reverse the string  without built-in  
+
+a="madam"
+
+# print(a[::-1])
+rev=''
+for i in a:
+    rev=i+rev 
+
+print(rev)
+if a == rev :
+    print("Palindrome")
+else:
+    print("Not a Palindrome")
+print("rev")
+
+2. count vowels:
+
+count=0
+a="pineapple"
+for i in a:
+    if i in 'aeiou':
+        count+=1
+        print(i)
+
+print("Total vowels in string",count)
+
+
+3. sorting
+a=[60,10,30,40]
+for i in range(len(a)):
+    for j in range(i+1,len(a)):
+        if a[i] >a[j]:
+            temp = a[i]
+            a[i]=a[j]
+            a[j]=temp 
+print(a)
+
+a=[60,10,30,40]
+for i in range(len(a)):
+    for j in range(i+1,len(a)):
+        if a[i] >a[j]:
+            temp = a[i]
+            a[i]=a[j]
+            a[j]=temp 
+print(a)
+
+for i in range(len(a)):
+    for j in range(i+1,len(a)):
+        if a[i] <a[j]:
+            temp = a[i]
+            a[i]=a[j]
+            a[j]=temp 
+print(a)
