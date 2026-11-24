@@ -254,3 +254,101 @@ def test(a,*,b,c):
 
 test(30,c=20,b=80)
 test(30,20,80) # TypeError: test() takes 1 positional argument but 3 were given
+
+
+
+def samp(a,*b):
+    print(a,b)
+
+samp(10,20,30,40)
+
+
+lambda function: 
+-----
+anonymous function 
+simple operation 
+
+def add(a,b):
+    print(a+b)
+
+add(10,20) 
+print(type(add))
+
+Syntax: lambda argument:expression 
+it accept n number of argument 
+it automatically returns the value after performing the experssion
+
+a=10
+print(type(a)) 
+
+
+add1=lambda a,b,c,d,e:a+b+c+d+e
+
+print(type(add1))
+print(add1(1,2,3,4,5))
+
+
+check=lambda x: "Even" if x%2==0 else "Odd"
+print(check(12))
+print(check(11))
+
+list Comprehension 
+-------------------
+
+
+a=[1,2,3,4,5,6]
+print([ i for i in a if i %2 == 0])
+
+print([ i*i for i in a if i >2])
+
+Task 1: Even and odd 
+
+# 1 Even 3 Even 
+
+print(["even" if i %2==0 else i for i in range(1,6)])
+
+# dictionary comprehension
+print({
+    i:i*2 for i in range(1,6)
+ })
+
+
+map 
+
+filter 
+reduce 
+
+map 
+=> iterate over every element in list and return new list 
+=> length of original list and newly returned list is same 
+=> it return as map object
+
+Syntax: map(function,iterable)
+
+
+a=[1,2,3,4,5]
+
+print(list(map(lambda i:i*2,a)))
+
+a=['apple','orange','banana']
+print(list(map(str.upper,a)))
+print(list(map(len,a)))
+
+#output(2,4,6,8,10)
+
+
+filter method : 
+    it filter value based on condition 
+    => length of original and returned list may vary
+
+Syntax: filter(function, iterable )
+a=[1,2,3,4,5]
+print(list(filter(lambda i : i%2==1,a)))
+
+from functools import reduce 
+
+a=[1,2,3,4,5]
+print(reduce(lambda a,c:a+c , a))
+
+a=0 , c=1 0+1 1 a=1 
+a=1 , c=2 1+2 3 a=3 
