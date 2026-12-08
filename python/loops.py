@@ -334,3 +334,13 @@ print("welcome")
 4. find vowels in str 
 5. count the vowels and consonents
 
+#   *
+#  ***
+# *****
+
+n=3
+for i in range(1,n):
+    print(" " *  (n-i ) + "*"*(2*i-1) ) 
+
+for i in range(3,0,-1):
+    print(" " * (3-i) + "*"*(2*i-1))
